@@ -1,5 +1,17 @@
 # IndustrialSemanticInterop
 
+<img src="docs/assets/logo.svg" width="110" alt="IndustrialSemanticInterop logo">
+
+[![Release](https://img.shields.io/github/v/release/vtavakkoli/IndustrialSemanticInterop)](https://github.com/vtavakkoli/IndustrialSemanticInterop/releases) [![CI](https://github.com/vtavakkoli/IndustrialSemanticInterop/actions/workflows/ci.yml/badge.svg)](https://github.com/vtavakkoli/IndustrialSemanticInterop/actions/workflows/ci.yml) [![Paper DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.procs.2026.08.450-blue)](https://doi.org/10.1016/j.procs.2026.08.450)
+
+**v1.0.0 | [Benchmark explorer](https://vtavakkoli.github.io/IndustrialSemanticInterop/demo/) (after Pages deployment) | [Protocol integrations & API](docs/integrations-v1.md) | [Releases](https://github.com/vtavakkoli/IndustrialSemanticInterop/releases)**
+
+![Simulation input profile comparison](docs/assets/profile-comparison.svg)
+
+The chart displays nominal simulation inputs, not measured industrial results. The interactive explorer compares outputs of the existing simulation engine under 720 scenario/policy combinations. Real OPC UA, AAS, MQTT and Kafka clients are optional and separate from the simulation.
+
+Install locally: `pip install -e '.[api,protocols]'`. Launch Swagger: `uvicorn framework_benchmark.api:app` and visit `http://127.0.0.1:8000/docs`.
+
 > **Adaptive benchmarking of industrial semantic interoperability strategies under scale, security, and fault constraints.**
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
