@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "industrial-semantic-interop"
+version = "1.0.0"
+description = "Adaptive industrial semantic interoperability benchmark and protocol toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["matplotlib"]
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.27"]
+protocols = ["asyncua>=1.1,<2", "paho-mqtt>=2,<3", "confluent-kafka>=2,<3", "httpx>=0.27,<1"]
+test = ["pytest", "httpx>=0.27,<1"]
+[project.scripts]
+industrial-interop = "framework_benchmark.run_benchmark:main"
+[project.urls]
+Repository = "https://github.com/vtavakkoli/IndustrialSemanticInterop"
+Paper = "https://doi.org/10.1016/j.procs.2026.08.450"
+[tool.setuptools.packages.find]
+include = ["framework_benchmark*", "analysis*", "benchmarks*", "benchmark*", "adapters*", "canonical_model*", "mappings*", "metrics*", "scenarios*", "scripts*"]

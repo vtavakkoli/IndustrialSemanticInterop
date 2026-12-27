@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 import time
@@ -189,7 +190,7 @@ def run_campaign(config: dict[str, Any], progress: ProgressCallback | None = Non
             )
         for run_index in range(repetitions):
             for strategy in strategies:
-                rng = random.Random(seed + run_index + hash((scenario.scenario_id, strategy)) % 10000)
+                rng = random.Random(seed + run_index + int.from_bytes(hashlib.sha256(f"{scenario.scenario_id}:{strategy}".encode()).digest()[:8], "big"))
                 rec: dict[str, Any] = {
                     "scenario_id": scenario.scenario_id,
                     "scale": scenario.scale,
